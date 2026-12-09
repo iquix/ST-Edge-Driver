@@ -1,4 +1,4 @@
--- Tuya Window Shade ver 0.7.1
+-- Tuya Window Shade ver 0.7.2
 -- Copyright 2021-2026 Jaewon Park (iquix) / SmartThings
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");
@@ -362,7 +362,7 @@ local function window_shade_preset_preset_position_handler(driver, device)
   window_shade_level_set_shade_level_handler(driver, device, {args = { shadeLevel = level }})
 end
 
-local function stateless_switch_level_step_step_level_handler(driver, device, command)
+local function stateless_window_shade_level_step_step_shade_level_handler(driver, device, command)
   local step = command.args.stepSize
   local current_level = get_current_level(device)
   local target_level = utils.round(utils.clamp_value(current_level + step, 0, 100))
@@ -456,8 +456,11 @@ local tuya_window_shade_driver = {
     [capabilities.windowShadeLevel.ID] = {
       [capabilities.windowShadeLevel.commands.setShadeLevel.NAME] = window_shade_level_set_shade_level_handler
     },
+    [capabilities.statelessWindowShadeLevelStep.ID] = {
+      [capabilities.statelessWindowShadeLevelStep.commands.stepShadeLevel.NAME] = stateless_window_shade_level_step_step_shade_level_handler
+    },
     [capabilities.statelessSwitchLevelStep.ID] = {
-      [capabilities.statelessSwitchLevelStep.commands.stepLevel.NAME] = stateless_switch_level_step_step_level_handler
+      [capabilities.statelessSwitchLevelStep.commands.stepLevel.NAME] = stateless_window_shade_level_step_step_shade_level_handler
     }
   },
   lifecycle_handlers = {
